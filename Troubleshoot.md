@@ -39,6 +39,8 @@ If you're having trouble connecting to your SAR gripper:
      ```bash
      # Example for setting a static IP on Windows
      netsh interface ip set address name="Ethernet" static 10.42.0.100 255.255.255.0
+     netsh interface ip set dns name="Ethernet" static 10.42.0.1
+     netsh interface ip add dns name="Ethernet" 8.8.8.8 index=2
      
      # Example for setting a static IP on Linux
      sudo ifconfig eth0 10.42.0.100 netmask 255.255.255.0
