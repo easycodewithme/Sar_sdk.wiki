@@ -35,6 +35,15 @@ If you're having trouble connecting to your SAR gripper:
      ifconfig
      ```
    - Ensure the subnet matches between your computer and the gripper.
+   - Assign a static IP to your computer within the same range as the gripper:
+     ```bash
+     # Example for setting a static IP on Windows
+     netsh interface ip set address name="Ethernet" static 10.42.0.100 255.255.255.0
+     
+     # Example for setting a static IP on Linux
+     sudo ifconfig eth0 10.42.0.100 netmask 255.255.255.0
+     ```
+   - Ensure the IP does not conflict with other devices on the network.
 
 3. **Firewall settings**:
    - Check if your firewall is blocking the connection
