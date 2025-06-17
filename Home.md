@@ -1,91 +1,32 @@
-SAR SDK - GitHub Wiki Documentation
+# SAR SDK
 
-Welcome to the SAR SDK documentation! This guide is designed for total beginners to help you understand, install, and use the SDK to control SAR grippers (robotic hands) over TCP. Whether you're just starting with Python or robotics, this will walk you through everything you need.
+Welcome to the SAR SDK documentation. This Python SDK provides a simple interface for controlling SAR grippers over TCP.
 
-🧭 Wiki Structure (Pages)
+## Overview
 
-1. [Getting Started](https://github.com/dexsent/sar_sdk/wiki/Getting-Started)
+The SAR SDK allows you to control SAR (Soft Adaptive Robotic) grippers through a TCP connection. This SDK is developed by Dexsent Robotics and is designed to provide a straightforward API for grip control operations.
 
-What is SAR SDK?
+## Quick Links
 
-Installation Instructions
+- [Installation Guide](Installation)
+- [Getting Started](Getting-Started)
+- [API Reference](API-Reference)
+- [Examples](Examples)
+- [Troubleshooting](Troubleshooting)
 
-First Hello World with the Gripper
+## About SAR Grippers
 
-2. [How the Gripper Works](https://github.com/dexsent/sar_sdk/wiki/How-the-Gripper-Works)
+SAR grippers are soft adaptive robotic grippers that can be controlled programmatically. The SDK allows you to:
 
-What is a Gripper?
+- Open and close the gripper with precise control
+- Set velocity, stroke range, and maximum contact force
+- Monitor gripper status and position
+- Wait for grip operations to complete
 
-How it Opens and Closes
+## License
 
-IP and Port Explanation
+This software is proprietary and is licensed under Sastra Innovation Labs.
 
-3. [Using the SARModule](https://github.com/dexsent/sar_sdk/wiki/Using-the-SARModule)
+## Support
 
-Importing the Module
-
-Connecting to Your Gripper
-
-Sending Open and Close Commands
-
-4. [Functions Explained Like You're 5](https://github.com/dexsent/sar_sdk/wiki/Functions-Explained-Like-You're-5)
-
-grip_close()
-
-grip_open()
-
-get_status()
-
-wait_until()
-
-is_grasp_attempt_complete()
-
-is_open_attempt_complete()
-
-5. [Advanced Features](https://github.com/dexsent/sar_sdk/wiki/Advanced-Features)
-
-Custom Velocities, Stroke Ranges, Force
-
-Status Checks and Logic
-
-6. [Testing & Debugging](https://github.com/dexsent/sar_sdk/wiki/Testing-&-Debugging)
-
-Using test_module.py
-
-Common Errors and Fixes
-
-How to Simulate a Response
-
-7. [Contributing](https://github.com/dexsent/sar_sdk/wiki/Contributing)
-
-How to Propose a Change
-
-Opening Issues
-
-Creating Pull Requests
-
-8. [FAQ](https://github.com/dexsent/sar_sdk/wiki/FAQ)
-
-My gripper won’t connect?
-
-How do I know if it’s open or closed?
-
-Can I use this without a robot?
-
-📌 Project Metadata
-
-📦 Project Name: sar_sdk
-
-🛠️ Maintainer: Dexsent Robotics
-
-🔐 License: Proprietary (Sastra Innovation Labs)
-
-📄 [Source Code](https://github.com/dexsent/sar_sdk)
-
-📖 [Docs Home](https://github.com/dexsent/sar_sdk/wiki)
-
-✨ Tip for Newbies
-
-You can use this SDK without knowing deep networking or robotics. If you can write a simple Python program like print("hello"), you can learn this too. This wiki was made just for you. ❤️
-
-Ready? [Start with Getting Started →](https://github.com/dexsent/sar_sdk/wiki/Getting-Started)
+For support, please contact [dexsentrobotics@gmail.com](mailto:dexsentrobotics@gmail.com).
