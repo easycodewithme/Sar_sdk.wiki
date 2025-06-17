@@ -12,7 +12,7 @@ The SAR SDK allows you to control SAR (Soft Adaptive Robotic) grippers through a
 - [Getting Started](Getting-Started)
 - [API Reference](API-Reference)
 - [Examples](Examples)
-- ([Troubleshooting](https://github.com/easycodewithme/Sar_sdk/wiki/Troubleshoot))
+- [Troubleshooting](https://github.com/easycodewithme/Sar_sdk/wiki/Troubleshoot)
 
 ## About SAR Grippers
 
