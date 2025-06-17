@@ -1,6 +1,6 @@
 # Examples
 
-This page provides practical examples of using the SAR SDK in various scenarios.
+This page provides practical examples of using the SAR SDK in various scenarios. These examples will help you understand how to use the SDK to control SAR grippers effectively.
 
 ## Basic Usage Examples
 
@@ -15,18 +15,23 @@ from sar_sdk import SARModule
 sar = SARModule()
 
 # Close the gripper
+# This command sends a request to the gripper to close
 sar.grip_close()
 
 # Wait for the closing operation to complete
+# This function blocks until the gripper has finished closing
 sar.wait_until(sar.is_grasp_attempt_complete)
 
 # Open the gripper
+# This command sends a request to the gripper to open
 sar.grip_open()
 
 # Wait for the opening operation to complete
+# This function blocks until the gripper has finished opening
 sar.wait_until(sar.is_open_attempt_complete)
 
 # Clean up
+# This function releases any system resources used by the SAR module
 sar.exit()
 ```
 
@@ -41,6 +46,7 @@ from sar_sdk import SARModule
 sar = SARModule()
 
 # Define custom grip parameters
+# These parameters control the speed, position, and force of the gripper
 sar.grip_close(
     velocity=75,           # 75% of maximum speed
     strokeMin=30,          # Minimum stroke position at 30%
@@ -49,9 +55,11 @@ sar.grip_close(
 )
 
 # Wait for the closing operation to complete
+# This function blocks until the gripper has finished closing
 sar.wait_until(sar.is_grasp_attempt_complete)
 
 # Open the gripper with custom parameters
+# These parameters control the speed, position, and force of the gripper
 sar.grip_open(
     velocity=50,           # 50% of maximum speed
     strokeMin=20,          # Minimum stroke position at 20%
@@ -60,9 +68,11 @@ sar.grip_open(
 )
 
 # Wait for the opening operation to complete
+# This function blocks until the gripper has finished opening
 sar.wait_until(sar.is_open_attempt_complete)
 
 # Clean up
+# This function releases any system resources used by the SAR module
 sar.exit()
 ```
 
@@ -80,9 +90,11 @@ import time
 sar = SARModule()
 
 # Close the gripper
+# This command sends a request to the gripper to close
 sar.grip_close()
 
 # Monitor the closing progress
+# This loop checks the gripper's status every 0.5 seconds
 for _ in range(10):
     status = sar.get_status()
     print(f"Current stroke position: {status.get('currentStroke', 'unknown')}")
@@ -95,10 +107,44 @@ for _ in range(10):
     time.sleep(0.5)
 
 # Open the gripper
+# This command sends a request to the gripper to open
 sar.grip_open()
 
 # Clean up
+# This function releases any system resources used by the SAR module
 sar.exit()
+```
+
+### Error Handling
+
+This example shows how to handle potential errors during operations:
+
+```python
+from sar_sdk import SARModule
+
+try:
+    # Initialize the SAR module
+    sar = SARModule()
+    
+    # Attempt to close the gripper
+    # This command sends a request to the gripper to close
+    sar.grip_close()
+    
+    # Check for errors in the status
+    status = sar.get_status()
+    if "error" in status:
+        print(f"Error detected: {status['error']}")
+    else:
+        print("Gripper closed successfully!")
+
+except Exception as e:
+    # Handle any exceptions that occur during the operation
+    print(f"An error occurred: {e}")
+
+finally:
+    # Clean up
+    # This function releases any system resources used by the SAR module
+    sar.exit()
 ```
 
 ### Custom Connection Parameters
@@ -249,4 +295,3 @@ else:
 
 # Clean up
 sar.exit()
-```
